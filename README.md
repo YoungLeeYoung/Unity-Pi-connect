@@ -1,18 +1,30 @@
-# 基于UDP协议的Unity与树莓派的远程通信
+# Remote Communication of Unity and Raspberry Based on UDP Protocol
 
-本项目为解决Unity与树莓派的远程通信以及低时延视频流传输提供了一种基于UDP协议的解决方案
-
+This project provide the public with a solution based on UDP protocol to achieve remote communication and low-latency video streaming of Unity and Raspberry
 ---
 
-## 实现的功能
+<iframe 
+  src="https://player.bilibili.com/player.html?isOutside=true&aid=115440315538135&bvid=BV13zs6zLE2d&cid=33415301815&p=1" 
+  width="100%"
+  height="450"
+  scrolling="no" 
+  border="0" 
+  frameborder="no" 
+  framespacing="0" 
+  allowfullscreen="true">
+</iframe>
 
-1. Unity端可以向树莓派发送控制信息
+OR CLICK [HERE](https://www.bilibili.com/video/BV13zs6zLE2d/?share_source=copy_web&vd_source=863f12bd925f05bc191eaabe35953fa6) to preview what I am doing here
+
+## Functions Achieved
+
+1. Raspberry is capable to receive control information sent by the Unity game project
 
    <p align="center">
       <a>
           <img width="600" src="image/README/pic1.png">
           <br>
-          <b>图1: Unity端向树莓派发送"hello pi"</b>
+          <b>pic01: Unity sending "hello pi" to Raspberry</b>
       </a>
     </p>
 
@@ -20,90 +32,90 @@
       <a>
           <img src="image/README/pic2.png">
           <br>
-          <b>图2: 树莓派端接收到Unity发送的"hello pi"</b>
+          <b>pic02: Raspberry recieving "hello pi" from Unity</b>
       </a>
     </p>
-2. Unity端可以接收树莓派端发送的实时视频流
+2. Unity is also capable to receive live video stream from Raspberry
 
    <p align="center">
       <a>
           <img width="600" src="image/README/pic3.png">
           <br>
-          <b>图3: Unity端接收树莓派发送的实时视频流</b>
+          <b>pic03: Unity recieving live video stream from Raspberry</b>
       </a>
     </p>
 
 ---
 
-## 应用场景
+## Application Scenes
 
-最近在做一个远程小车的项目, 控制端采用Unity制作
+I've been carrying a project of little remote control smart car and made the control terminal with Unity
 
-这个项目可以先为此打下技术基础, 并在此基础上进行后续开发
+This project may bring me some basic technology informations and convenience for further development
 
-### 还有其它地方可以用到
+### Other Likely Applications
 
-1. 物联网远程控制与实时监测
-2. 远程视频监控
-3. 遥操作设备
+1. IOT remote control and real-time monitoring
+2. Remote video monitor
+3. Remote operation devices
    
    ......
 
 ---
 
-## 如何实现的
+## How To Make It
 
-简单来说就是利用UDP协议无连接, 低时延的特点将数据进行传输
+In a word, this project make use of UDP protocol characters of non-connection and low-latency to transmit data
 
-然后为了实现远程控制, 需要让Unity和树莓派都作为frp客户端, 同时在阿里云ECS服务器上部署frp服务器端
+In order to achieve remote control, Unity and Raspberry are set as clients with frp servers deployed in ECS server of Alibaba Cloud
 
-Unity端发送的UDP数据会先发送给frp服务器, 然后通过服务器再转发给部署有frpc的树莓派端
+The UDP data sent by Unity heads first directly to the frp server and then is relayed to Raspberry equipped with frpc there.
 
-树莓派端的视频流数据发送给Unity也是同理
+It is very the same for Raspberry to sent video stream data to Unity.
 
-### 用了哪些东西
+### Things I used
 
-* ***硬件***
+* ***Hardware***
 
-1. 从学长那白嫖的树莓派4b
-2. 随便拿的一根网线 (用于连接树莓派和电脑)
-3. 拼夕夕上买的树莓派摄像头 (应该不是官方的)
+1. Raspberry 4b handed down to me by predecessor at colledge
+2. A web wire with no brand to connect Raspberry and PC
+3. Raspberry camera, probably not official camera, bought from Pinduoduo, which is the Chinese version of Temu
 
-* ***软件***
+* ***Software***
 
-1. Unity版本: 2022.3.62f2c1
-2. 树莓派系统: Debian GNU/Linux 12 (bookworm)
-3. 使用的相关Python库: picamera2
-4. FRP内网穿透小工具: 0.65.0版本
+1. Unity version: 2022.3.62f2c1
+2. Raspberry System: Debian GNU/Linux 12 (bookworm)
+3. Python Library used: picamera2
+4. FRP, AKA, Intranet penetrate tool: 0.65.0
 
-* ***其它***
+* ***Others***
 
-1. 三个月试用的阿里云ECS服务器
-2. 聪明的AI助手
+1. AlibabaCloud ECS server with my three-month free trial
+2. Helpful AI assistance
 
-### 部署流程与方法
+### Deploy Process and Method
 
-* ***FRP服务器端的配置***
+* ***Deployment of FRP Server***
 
-1. **首先下载[FRP](https://github.com/fatedier/frp)， 不过我已经放在Unity工程的文件夹下了**
-2. **配置frps.toml**
+1. **DOWNLOAD [FRP](https://github.com/fatedier/frp), which I have already put under my filefolder of the Unity project**
+2. **Deploy frps.toml**
 
    ```text
-   bindPort = XXXX  # 服务器与客户端的通信端口, 默认为7000
-   auth.token = "secret_token"  # 你的神奇小密码, 客户端需要一致
+   bindPort = XXXX  # the communication port of server and client, which is 7000 by dedfault
+   auth.token = "secret_token"  # YOUR PASSWORD, stay the same as the client one
 
-   # Dashboard配置 (可选, 如果需要的话)
+   # Dashboard Deployment (Optional, if you need it)
 
-   # 日志配置 (可选, 如果需要的话)
+   # Diary Log (Optional too)
    ```
-3. **frps, 启动!**
+3. **frps, SWITCH ON!**
    
-   *注意: 安全组需要开放上述使用的端口(frp 的服务器端与客户端之间的初始连接使用 TCP 协议)*
+   *CAUTION: The ports above need to be open for the security(TCP is used in initial connection between frp server and client)*
    
-   配置frps为系统服务 (开机自启)
+   Deploy frps to serve for the system, which is automatically switch on as the PC is open on
 
-   * 创建服务文件 `nano /etc/systemd/system/frps.service`
-   * 添加内容:
+   * Create the service file `nano /etc/systemd/system/frps.service`
+   * Add content below:
 
      ```text
      [Unit]
@@ -121,7 +133,7 @@ Unity端发送的UDP数据会先发送给frp服务器, 然后通过服务器再�
      WantedBy=multi-user.target
      ```
 
-   * 加载并启动服务:
+   * Load and start the service:
 
      ```bash
      systemctl daemon-reload
@@ -129,31 +141,31 @@ Unity端发送的UDP数据会先发送给frp服务器, 然后通过服务器再�
      systemctl start frps
      ```
      
-   * 检查状态: 输入 `systemctl status frps` 应显示 `active (running)`
+   * Check the status: Input `systemctl status frps` and it ought to display like `active (running)`
 
-* ***树莓派FRP客户端的配置***
+* ***Deployment of Raspberry FRP Client***
 
-1. 依旧要先下载FRP, **注意必须要和服务器端版本相同, 都是0.65.0**
-2. **配置frpc.toml**
+1. Download FRP, **The version has to be the exact same version with that of the server, 0.65.0**
+2. **Deploy frpc.toml**
 
    ```text
-   serverAddr = "你的ECS公网ip"
-   serverPort = XXXX  # 和服务器上的bindPort一致
-   auth.token = "secret_token"  # 你的神奇小密码, 和frps.toml上的一致
+   serverAddr = "Your ECS Public Network ip"
+   serverPort = XXXX  # The Same as the bindPort of the server
+   auth.token = "secret_token"  # Your own password, the same as the frps.toml one
 
    [[proxies]]
-   name = "随便什么名字都行"  # 我取的是test_udp
+   name = "WHATEVER NAME YOU LIKE"  # Mine is test_udp
    type = "udp"
    localIP = "127.0.0.1"
-   localPort = XXXXX  # 本地端口, 需要跟之后的python代码中监听的端口一致
-   remotePort = XXXXX  # 云端暴露的公网端口(需要ECS安全组开放)
+   localPort = XXXXX  # Local Port, stay the same as the monitor port later in the python code
+   remotePort = XXXXX  # Exposed Public Network Port in the Cloud, which needs to be open by the ECS security
    ```
-3. **frpc, 启动!**
+3. **frpc, SWITCH ON!**
    
-   配置frpc为系统服务 (开机自启)
+   Deploy frpc to serve for the system, which is also automatically start up with the open of the PC
 
-   * 创建服务文件 `nano /etc/systemd/system/frpc.service`
-   * 添加内容:
+   * Create service file `nano /etc/systemd/system/frpc.service`
+   * Add content below:
 
      ```text
      [Unit]
@@ -171,175 +183,176 @@ Unity端发送的UDP数据会先发送给frp服务器, 然后通过服务器再�
      WantedBy=multi-user.target
      ```
 
-   * 加载并启动服务:
+   * Load and start up the service:
 
      ```bash
      systemctl daemon-reload
      systemctl enable frpc
      systemctl start frpc
      ```
-   * 检查状态: 输入 `systemctl status frpc` 应显示 `active (running)`
+   * Check the status: Input `systemctl status frpc` to display `active (running)`
 
-* ***不用那么麻烦的办法***
+* ***Not That Complicated Way***
   
-  为了让Unity端能够接收到树莓派发送过来的视频流数据, 因此也需要在运行着Unity的设备上部署frp客户端
-  但是我已经写了一个批处理文件 `frpc_setup.bat`在windows上部署frpc了, 不过有些地方需要注意:
+  To receive video stream sent by Raspberry with Unity, the devices running Unity are also called for frp client deployment
+  However, I have provided you with a .bat file `frpc_setup.bat` to deploy frpc on Windows 
+  BUT there are still something need to be paid attention to:
 
-1. 安装frp的版本和安装位置, 安装在Unity可执行文件的同目录下
+1. The location frp is installed should be the same one as the Unity executable file and the version again, 0.65.0, which is very important
      ```bash
      set "FRP_VERSION=0.65.0"     
      set "FRP_DIR=%~dp0frp_%FRP_VERSION%"
      ```
-2. frpc.toml配置文件信息的写入
+2. Write the deployment file of frpc.toml
      ```bash
-     echo serverAddr = "你的公网ip" >> "%INI_FILE%"
-     echo serverPort = XXXX >> "%INI_FILE%"  # 和服务器上的bindPort一致
-     echo auth.token = "神奇小密码" >> "%INI_FILE%"
+     echo serverAddr = "Your Public Network ip" >> "%INI_FILE%"
+     echo serverPort = XXXX >> "%INI_FILE%"  # bindport of the server
+     echo auth.token = "YOUR PASSWORD" >> "%INI_FILE%"
 
      echo. >> "%INI_FILE%"
      echo [[proxies]] >> "%INI_FILE%"
      echo name = "udp-receive" >> "%INI_FILE%"
      echo type = "udp" >> "%INI_FILE%"
      echo localIP = "127.0.0.1" >> "%INI_FILE%"
-     echo localPort = XXXXX >> "%INI_FILE%"  # 本地端口, 需要跟之后的C#代码中监听的端口一致
-     echo remotePort = XXXXX >> "%INI_FILE%"  # 云端暴露的公网端口(需要ECS安全组开放)
+     echo localPort = XXXXX >> "%INI_FILE%"  # Local Port, stay the same as the monitor port later in the C# code
+     echo remotePort = XXXXX >> "%INI_FILE%"  # Exposed Public Network Port in the Cloud, which needs to be open by the ECS security
      ```
-3. 双击 `frpc_setup.bat`即可在电脑上自动配置frpc了
+3. Double Click `frpc_setup.bat` and frpc is automatically deployed on the PC
 
-### 代码中需要注意的地方
+### Things Need to pay attention in the code
 
-* ***Unity端的C#代码***
+* ***Unity C# Code***
 
-  * 在 `UDPCtrl.cs`脚本中需要配置frp服务器的IP和本地消息发送的端口
+  * Deploy port to send local message and frp sercer ip in `UDPCtrl.cs` script
     ```csharp
     // ...existing code...
 
-    private string serverIP = "服务器公网IP地址";  // 修改为自己的公网IP
+    private string serverIP = "Server Public Network IP Address";  // Alter it to your own one
 
-    private int MSG_SEND_PORT = 12300;  // unity向frp服务器发送消息端口
+    private int MSG_SEND_PORT = 12300;  // Port Unity send message to frp server
     private UdpClient udpSendClient;
 
     // ...existing code...
     ```
-  * 在 `ReceiveCamData.cs`脚本中需要配置Unity监听的端口
+  * Deploy Unity monitor port used in `ReceiveCamData.cs` script
     ```csharp
     // ...existing code...
 
-    [Header("视频流接收")]
-    public int MSG_RECEIVE_PORT;  // Unity监听frp服务器端口, 和本机frpc.toml中的localPort一致
+    [Header("Video Stream Recieving")]
+    public int MSG_RECEIVE_PORT;  // Unity monitor port of frp server, the same as localPort in frpc.toml in this computer
     public RawImage display;     
     private Texture2D texture;
 
     // ...existing code...
     ```
 
-* ***树莓派端的Python代码***
+* ***Raspberry Python Code***
 
-  * 在 `Pi.py`中需要配置树莓派端的监听端口, 我这里默认 `12345`
+  * Deploy Raspberry monitor port needed in `Pi.py`, `12345` by default
     ```python
     # ...existing code...
 
-    # UDP 指令接收端配置
+    # UDP instructions reception deployment
     UDP_CTRL_IP    = "0.0.0.0"
-    UDP_CTRL_PORT  = 12345          # 树莓派端监听frp服务器端口, 和树莓派frpc.toml中的localPort一致
+    UDP_CTRL_PORT  = 12345          # Raspberry monitor frp server port, the same as localPort in frpc.toml
 
     # ...existing code...
     ```
-  * 在 `Pi.py`中配置frp服务器的IP和本地消息发送的端口
+  * Deploy frp server IP and port to send local message in `Pi.py`
     ```python
     # ...existing code...
 
-    SERVER_IP      = "服务器公网IP"
-    UDP_VIDEO_PORT = 13300          # 树莓派端向frp服务器发送消息的端口, 和Unity端frpc.toml中的remotePort一致
+    SERVER_IP      = "Public Network IP of The Server"
+    UDP_VIDEO_PORT = 13300          # Port Raspberry used to send message to frp server, the same as remotePort in Unity frpc.toml
 
     # ...existing code...
     ```
 
-### 如何实现视频流传输的
+### How to Accomplish Video Stream Transmission
 
-* **树莓派端发送视频流**
+* **Raspberry send video stream**
 
-1. 将一帧视频数据分成多个视频帧分片, 每个视频帧分片又包括帧分片标识和帧分片数据
+1. Divide one frame into multiple video slices, each of which include frame slice tag and data
 
   <p align="center">
       <a>
         <img src="image/README/pic4.png">
         <br>
-        <b>图4: 视频帧</b>
+        <b>pic04: video frame</b>
         <br>
       </a>
     </p>
 
-2. 将一整个帧数据分成小的帧分片, 每个分片1024字节, 同时每个帧分片带有一个头部标识
+2. Each slice are 1024 bytes with a head tag
    
-   * 帧ID: 同一帧的所有包, ID都一样
-   * 帧总分片数: 这一帧一共切成多少分片
-   * 当前分片序号: 这是第几个分片
+   * Frame ID: Slices from the same frame have the same ID
+   * Gross number of frame: how much slices are exactly one frame divided into
+   * Current slice serial number: which number is it corresponded in the slice queue
 
-* **Unity端接收视频流**
+* **Unity Receive Video Stream**
 
-1. 在 `ReceiveUDPdata`子线程中先将接收到的数据放入 `dataQueue`中, 等待主线程处理
-2. 主线程处理 `dataQueue`中的数据, 分为以下步骤
+1. Data received are first put into `dataQueue` in the child thread `ReceiveUDPdata`, waiting for further process of the main thread
+2. There are several steps for main thread to process data in `dataQueue`
 
-   * *解析帧分片数据（帧ID，帧总分片数和分片ID）*
+   * *Parse data from frame slices��frame ID��frame gross slice number and slice ID��*
     
-   * *提取分片数据*
+   * *Extract slice data*
     
-   * *删去超时帧数据*
+   * *Omit time-out frame data*
   
-   * *处理分片数据*
+   * *Deal with the slice data*
    
-   * *接收完一帧数据, 进行合并和解码*
+   * *Combination and parse after receiving one frame of data*
    
-* **遇到的小问题**
+* **Little problems encountered**
   
-  最初进行视频流传输测试的时候, 发现视频画面中的红色和蓝色反了, 并且整个画面是上下左右都颠倒的
+  The color of RED and BLUE are opposite from the other in the initial test of video stream transmission, and the whole picture is also opposite down in both vertical and horizontal directions
 
   <p align="center">
       <a>
         <img width="600" src="image/README/pic5.png">
         <br>
-        <b>图5: 蓝色妖姬</b>
+        <b>pic05: BIG BLUEBERRY</b>
         <br>
-        <sub>红蓝反相, 画面颠倒</sub>
+        <sub>CHAOS of RED, BLUE NAD PICTURES</sub>
       </a>
     </p>
 
-  于是我怀疑是树莓派端发送的字节流和Unity端接收的字节流顺序是反的.
-  也就是说本来是第一个像素点的RGB数据在Unity端解码后变成了最后一个像素点的BGR数据了.
-  为了解决这个问题, 我修改了树莓派上的 `Pi.py`的代码:
+  I soon doubted the byte stream order Raspberry sent are opposite compared to the one Unity received
+  In other word, the first RGB become the last RGB so the color are reversed
+  Therefore, I modified the `Pi.py` code on Raspberry:
 
   ```python
   # ...existing code...
 
   array = picam.capture_array()
-  frame_data = array.tobytes()[::-1]  # 将帧字节数组取反再发送
+  frame_data = array.tobytes()[::-1]  # Reverse the byte string and send again
 
   # ...existing code...
   ```
 
-  同时我在Unity Editor中用于显示视频流的RawImage组件的x轴缩放修改为-1
+  In Unity Editor, alter horizontal pole to -1 in RawImage Package, video stream display package
 
   <p align="center">
       <a>
         <img width="600" src="image/README/pic6.png">
         <br>
-        <b>图6: 修改RawImage的x轴缩放</b>
+        <b>pic06: alter horizontal pole in RawImage</b>
       </a>
     </p>
 
-  这样一来就解决了颜色反相和画面颠倒的问题了.
+  AND BINGO!!
 
 ---
 
-## 可优化的地方
+## Things still need optimization
 
-* **清晰的画质**
-  受限于树莓派和算法的处理能力以及云服务器的带宽限制, 目前只能实现128*64分辨率的实时视频流传输
-* **更高的帧率**
-  目前视频流的传输能够稳定在30帧（ECS服务器带宽10Mbps）
-* **更好的编码**
-  当前并未对视频流做任何的编码处理, 传输的是原始视频
-* **更低的时延**
-  在校园网情况下, 当前的传输时延大约在80ms到150ms之间.
-  这基本能满足远程小车的实时控制, 但是对于更高要求的使用场景来说需要进一步优化
+* **Clear and High Quality Image**
+  Limited by the processing capablity of algorithm and bandwidth of cloud server, a resolution of only 128*64 is the maximum I can do
+* **Higher FPS**
+  The video stream transmisson is stable at 30fps with the bandwidth of ECS server 10Mbps
+* **Better Encoding**
+  I have not done any encoding for the video stream and been transmitting the original video all the time
+* **Lower Latency**
+  With the network environment in my university, current latency is roughly between 80ms and 150ms
+  This basically meets the requirements to control a remote car in real time, all of which, however, needs further optimization in an application of higher demands
